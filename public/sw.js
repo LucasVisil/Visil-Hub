@@ -1,4 +1,4 @@
-const CACHE_NAME = 'visil-v3'
+const CACHE_NAME = 'visil-v4'
 const urlsToCache = [
   '/',
   '/index.html',
