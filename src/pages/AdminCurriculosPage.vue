@@ -138,15 +138,35 @@ function gerarPDF(cv: any) {
   const margin = 20
   let y = 20
 
+  const pageHeight = doc.internal.pageSize.getHeight()
+  const bottomMargin = 20
+
+  // Abre uma nova página se o conteúdo não couber no espaço restante
+  const garantirEspaco = (altura: number) => {
+    if (y + altura > pageHeight - bottomMargin) {
+      doc.addPage()
+      y = 20
+    }
+  }
+
   const linha = (texto: string, tamanho = 11, negrito = false) => {
     doc.setFontSize(tamanho)
     doc.setFont('helvetica', negrito ? 'bold' : 'normal')
-    const linhas = doc.splitTextToSize(texto, 170)
-    doc.text(linhas, margin, y)
-    y += linhas.length * (tamanho * 0.5) + 3
+    doc.setTextColor(0, 0, 0)
+    const linhas: string[] = doc.splitTextToSize(texto, 170)
+    const alturaLinha = tamanho * 0.5
+    // Escreve linha a linha para que textos longos também quebrem de página
+    linhas.forEach((l) => {
+      garantirEspaco(alturaLinha)
+      doc.text(l, margin, y)
+      y += alturaLinha
+    })
+    y += 3
   }
 
   const secao = (titulo: string) => {
+    // título + linha + ao menos um item, para o título não ficar sozinho no fim da página
+    garantirEspaco(4 + 6 + 7 + 20)
     y += 4
     doc.setDrawColor(37, 99, 235)
     doc.setLineWidth(0.5)
@@ -191,6 +211,7 @@ linha(`Data de Nascimento: ${dataFormatada}`)
   if (cv.formacoes && cv.formacoes.length > 0) {
     secao('FORMAÇÃO ACADÊMICA')
     cv.formacoes.forEach((f: any) => {
+      garantirEspaco(18) // mantém título e detalhes do curso juntos
       linha(`${f.nivel} — ${f.curso}`, 11, true)
       linha(`  ${f.instituicao}  ·  Conclusão: ${f.anoConclusao}`)
       y += 2
@@ -200,6 +221,7 @@ linha(`Data de Nascimento: ${dataFormatada}`)
   if (cv.experiencias && cv.experiencias.length > 0) {
     secao('EXPERIÊNCIA PROFISSIONAL')
     cv.experiencias.forEach((e: any) => {
+      garantirEspaco(18) // mantém empresa/cargo e período juntos
       if (e.primeiroEmprego) {
         linha('Primeiro Emprego')
       } else {
@@ -210,6 +232,7 @@ linha(`Data de Nascimento: ${dataFormatada}`)
     })
   }
 
+  garantirEspaco(18)
   y += 10
   doc.setFontSize(8)
   doc.setTextColor(150, 150, 150)

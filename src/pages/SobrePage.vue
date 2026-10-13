@@ -8,9 +8,9 @@
 
     <!-- HERO -->
     <div class="bg-slate-800 rounded-xl p-8 border border-slate-700 mb-6 text-center">
-      <div class="w-20 h-20 bg-blue-600 rounded-2xl flex items-center justify-center text-4xl font-bold text-white mx-auto mb-4">V</div>
-      <h3 class="text-white text-2xl font-bold mb-1">Consultoria Visil</h3>
-      <p class="text-blue-400 text-lg mb-4">Soluções Tecnológicas</p>
+      <img src="/logo.png" alt="Visil Soluções Tecnológicas" class="h-24 w-auto object-contain mx-auto mb-4" />
+      <h3 class="font-bold uppercase mb-1" style="font-size: 18pt; color: #737373;">Consultoria Visil</h3>
+      <p class="font-bold uppercase mb-4" style="font-size: 10pt; letter-spacing: 0.2em; color: #00c2ff;">Soluções Tecnológicas</p>
       <p class="text-slate-300 leading-relaxed max-w-2xl mx-auto">
         Um espaço para a comunidade, onde a informação se transforma em conhecimento e a curiosidade em vocação.
         Mais do que uma empresa, somos um ponto de apoio para todos que buscam crescer, resolver problemas

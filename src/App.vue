@@ -1,15 +1,18 @@
 <template>
-  <div class="min-h-screen" style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);">
+  <div class="min-h-screen" style="background: #000;">
 
     <header class="fixed top-0 w-full z-50 border-b border-slate-700"
-      style="background: rgba(15, 23, 42, 0.95); backdrop-filter: blur(8px);">
+      style="background: rgba(0, 0, 0, 0.95); backdrop-filter: blur(8px);">
       <div class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center">
         <div class="flex items-center gap-3 cursor-pointer" @click="paginaAtual = 'home'">
-          <img src="/logo.png" alt="Visil" class="w-10 h-10 rounded-lg object-contain" />
-          <span class="text-white font-bold text-xl tracking-wide">VISIL <span class="text-blue-400 font-light">Consultoria</span></span>
+          <img src="/logo.png" alt="Visil Soluções Tecnológicas" class="h-11 w-auto object-contain" />
+          <div class="flex flex-col leading-none">
+            <span class="font-bold tracking-wide" style="font-size: 16.8pt; color: #737373;">VISIL</span>
+            <span class="font-bold uppercase" style="font-size: 7.2pt; letter-spacing: 0.2em; color: #00c2ff; margin-top: 3px;">Soluções Tecnológicas</span>
+          </div>
         </div>
         <button @click="paginaAtual = 'home'"
-          class="bg-blue-600 hover:bg-blue-500 text-white px-4 py-2 rounded-lg font-bold text-sm transition-all">
+          class="bg-blue-600 hover:bg-blue-500 text-white px-4 py-2 rounded-lg font-bold transition-all" style="font-size: 1.05rem;">
           Inicio
         </button>
       </div>
@@ -19,50 +22,50 @@
 
     <main v-if="paginaAtual === 'home'" class="max-w-5xl mx-auto px-4 py-10">
       <div class="mb-8 text-center">
-        <h2 class="text-white text-3xl font-light">Bem-vindo a <span class="font-bold text-blue-400">Visil</span></h2>
-        <p class="text-slate-400 mt-2 text-sm">Selecione um modulo para comecar</p>
+        <h2 class="font-light" style="font-size: 16.8pt; color: #00c2ff;">Bem-vindo a <span class="font-bold" style="color: #737373;">VISIL</span></h2>
+        <p class="mt-2" style="font-size: 12pt; color: #00c2ff;">Selecione um módulo para começar</p>
       </div>
       <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
         <div @click="paginaAtual = 'tech'" class="tile rounded-xl p-6 flex flex-col justify-between cursor-pointer h-44" style="background-color: #2563eb;">
-          <div class="text-4xl">💻</div>
+          <img src="/icones/tech.webp" alt="" class="tile-img" loading="lazy" />
           <div>
-            <div class="text-white font-bold text-xl">TECH</div>
-            <div class="text-blue-200 text-xs mt-1">Servicos e Assistencia</div>
+            <div class="text-white font-bold" style="font-size: 1.5rem;">TECH</div>
+            <div class="text-blue-200 mt-1" style="font-size: 0.9rem;">Servicos e Assistencia</div>
           </div>
         </div>
         <div @click="paginaAtual = 'comunidade'" class="tile rounded-xl p-6 flex flex-col justify-between cursor-pointer h-44" style="background-color: #16a34a;">
-          <div class="text-4xl">👥</div>
+          <img src="/icones/comunidade.webp" alt="" class="tile-img" loading="lazy" />
           <div>
-            <div class="text-white font-bold text-xl">COMUNIDADE</div>
-            <div class="text-green-200 text-xs mt-1">Eventos e Social</div>
+            <div class="text-white font-bold" style="font-size: 1.5rem;">COMUNIDADE</div>
+            <div class="text-green-200 mt-1" style="font-size: 0.9rem;">Eventos e Social</div>
           </div>
         </div>
         <div @click="paginaAtual = 'store'" class="tile rounded-xl p-6 flex flex-col justify-between cursor-pointer h-44" style="background-color: #ea580c;">
-          <div class="text-4xl">🛒</div>
+          <img src="/icones/store.webp" alt="" class="tile-img" loading="lazy" />
           <div>
-            <div class="text-white font-bold text-xl">STORE</div>
-            <div class="text-orange-200 text-xs mt-1">Loja de Eletronicos</div>
+            <div class="text-white font-bold" style="font-size: 1.5rem;">STORE</div>
+            <div class="text-orange-200 mt-1" style="font-size: 0.9rem;">Loja de Eletronicos</div>
           </div>
         </div>
         <div @click="paginaAtual = 'parceiros'" class="tile rounded-xl p-6 flex flex-col justify-between cursor-pointer h-44" style="background-color: #7c3aed;">
-          <div class="text-4xl">🤝</div>
+          <img src="/icones/parceiros.webp" alt="" class="tile-img" loading="lazy" />
           <div>
-            <div class="text-white font-bold text-xl">PARCEIROS</div>
-            <div class="text-purple-200 text-xs mt-1">Guia de Negocios</div>
+            <div class="text-white font-bold" style="font-size: 1.5rem;">PARCEIROS</div>
+            <div class="text-purple-200 mt-1" style="font-size: 0.9rem;">Guia de Negocios</div>
           </div>
         </div>
         <div @click="paginaAtual = 'lab'" class="tile rounded-xl p-6 flex flex-col justify-between cursor-pointer h-44" style="background-color: #d97706;">
-          <div class="text-4xl">🎓</div>
+          <img src="/icones/lab.webp" alt="" class="tile-img" loading="lazy" />
           <div>
-            <div class="text-white font-bold text-xl">LAB</div>
-            <div class="text-yellow-200 text-xs mt-1">Cursos e Formacao</div>
+            <div class="text-white font-bold" style="font-size: 1.5rem;">LAB</div>
+            <div class="text-yellow-200 mt-1" style="font-size: 0.9rem;">Cursos e Formacao</div>
           </div>
         </div>
         <div @click="paginaAtual = 'sobre'" class="tile rounded-xl p-6 flex flex-col justify-between cursor-pointer h-44" style="background-color: #475569;">
-          <div class="text-4xl">ℹ️</div>
+          <img src="/icones/sobre.webp" alt="" class="tile-img" loading="lazy" />
           <div>
-            <div class="text-white font-bold text-xl">QUEM SOMOS</div>
-            <div class="text-slate-300 text-xs mt-1">Nossa Historia</div>
+            <div class="text-white font-bold" style="font-size: 1.5rem;">QUEM SOMOS</div>
+            <div class="text-slate-300 mt-1" style="font-size: 0.9rem;">Nossa Historia</div>
           </div>
         </div>
       </div>
@@ -148,6 +151,7 @@ function verificarSenhaCurriculos() {
 </script>
 
 <style>
+html, body { background: #000; }
 .tile {
   transition: transform 0.2s, filter 0.2s, box-shadow 0.2s;
 }
@@ -155,6 +159,18 @@ function verificarSenhaCurriculos() {
   transform: scale(1.03);
   filter: brightness(1.1);
   box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+}
+.tile {
+  position: relative;
+  overflow: hidden;
+}
+.tile-img {
+  height: 5.5rem;
+  width: auto;
+  max-width: 70%;
+  object-fit: contain;
+  align-self: flex-start;
+  mix-blend-mode: multiply;
 }
 .tile:active {
   transform: scale(0.97);

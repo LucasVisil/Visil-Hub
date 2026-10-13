@@ -1,1 +1,22 @@
 @import "tailwindcss";
+
+/* Object Sans: coloque os arquivos em public/fonts/ (ObjectSans-Regular.woff2, ObjectSans-Bold.woff2).
+   Enquanto não existirem, o navegador usa a fonte instalada ou o fallback sans-serif. */
+@font-face {
+  font-family: 'Object Sans';
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: local('Object Sans'), local('ObjectSans-Regular'), url('/fonts/ObjectSans-Regular.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Object Sans';
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  src: local('Object Sans Bold'), local('ObjectSans-Bold'), url('/fonts/ObjectSans-Bold.woff2') format('woff2');
+}
+
+@theme {
+  --font-sans: 'Object Sans', 'Inter', ui-sans-serif, system-ui, sans-serif;
+}
